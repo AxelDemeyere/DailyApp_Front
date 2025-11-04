@@ -1,0 +1,21 @@
+<mat-nav-list>
+  <div class="navbar-container">
+    @for (i of items; track $index) {
+      <mat-list-item
+        [activated]="rla.isActive"
+        routerLinkActive
+        #rla="routerLinkActive"
+        [ngStyle]="rla.isActive ? {'background-color': i.color} : null"
+        [routerLink]="i.path"
+      >
+        <div class="navbar-item">
+          <mat-icon>
+            {{i.icon}}
+          </mat-icon>
+          <p>{{i.name}}</p>
+        </div>
+      </mat-list-item>
+
+    }
+  </div>
+</mat-nav-list>

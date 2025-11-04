@@ -1,0 +1,23 @@
+@for (l of lists(); track l.id) {
+  <div class="list-container">
+    <div class="list-header">
+      <h3>{{ l.name }}</h3>
+      <mat-icon (click)="onDelete(l.id)" class="mat-18">delete</mat-icon>
+    </div>
+      <span>{{ l.participants.length}} participants</span>
+
+    <div class="participant-list">
+    @for (p of l.participants; track p.id) {
+        <div class="participant-container">
+          <p>{{p.name}}</p>
+          <mat-icon (click)="onDeleteParticipantFromList(l.id, p.id)" class="mat-18">delete</mat-icon>
+        </div>
+    }
+    </div>
+
+    <form [formGroup]="participantForm" (ngSubmit)="onSubmit($event)">
+      <input type="text" placeholder="Nouveau participant" formControlName="name" (focus)="setSelectedList(l.id)">
+      <button type="submit" [disabled]="participantForm.invalid">+</button>
+    </form>
+  </div>
+}

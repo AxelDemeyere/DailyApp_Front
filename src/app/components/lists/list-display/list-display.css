@@ -1,0 +1,26 @@
+:host {
+  display: flex;
+  gap: 16px;
+}
+
+.list-container {
+  border: 1px solid #ccc;
+  width: fit-content;
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .participant-list {
+    display: flex;
+    flex-direction: column;
+
+    .participant-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}
