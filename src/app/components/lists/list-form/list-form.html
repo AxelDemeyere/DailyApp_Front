@@ -1,12 +1,11 @@
 <form [formGroup]="listForm" (ngSubmit)="onSubmit($event)">
-  <input
-    id="name"
-    type="text"
+  <app-input-text
+    [placeholder]="'Nom de la nouvelle liste...'"
+    [error]="'Un nom de liste est requis'"
     formControlName="name"
-    [class.error]="listForm.get('name')?.invalid && listForm.get('name')?.touched"
-  >
+  ></app-input-text>
+
   @if (listForm.get('name')?.invalid && listForm.get('name')?.touched) {
-    <span class="error-message">Le nom est requis</span>
   }
   <button type="submit" [disabled]="listForm.invalid">Créer la liste</button>
 </form>

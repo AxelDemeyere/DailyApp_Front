@@ -1,1 +1,16 @@
-<p>daily works!</p>
+<h1>Nouveau Daily</h1>
+@if (!isDailyStarted) {
+  <app-list-selector
+    (data)="onDataReceived($event)"
+  />
+  <button
+    (click)="onStartDaily()"
+    [disabled]="selectedSpeakerId === null || selectedListId === null"
+  >
+    Commencer le daily
+  </button>
+} @else {
+  <app-daily-meeting [list]="selectedList"/>
+}
+
+

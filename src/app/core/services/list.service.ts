@@ -1,8 +1,7 @@
 import {inject, Injectable, signal, WritableSignal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {ListModel} from "../models/list.model";
+import {IList} from "../models/IList";
 import {tap} from "rxjs";
-import {ParticipantModel} from '../models/participant.model';
 
 @Injectable({
   providedIn: 'root',
@@ -10,17 +9,23 @@ import {ParticipantModel} from '../models/participant.model';
 export class ListService {
 
   private http: HttpClient = inject(HttpClient);
-  public lists: WritableSignal<ListModel[]> = signal<ListModel[]>([]);
+  public lists: WritableSignal<IList[]> = signal<IList[]>([]);
   readonly API_URL = 'http://localhost:8080/api/participant-lists';
 
   getLists() {
-    return this.http.get<ListModel[]>(`${this.API_URL}/findAll`).pipe(
+    return this.http.get<IList[]>(`${this.API_URL}/findAll`).pipe(
         tap(lists => this.lists.set(lists))
     )
   }
 
-  addList(list: ListModel[]) {
-    return this.http.post<ListModel>(`${this.API_URL}`, list).pipe(
+  getListById(id: number) {
+    return this.http.get<IList[]>(`${this.API_URL}/find/${id}`).pipe(
+      tap(lists => this.lists.set(lists))
+    );
+  }
+
+  addList(list: IList[]) {
+    return this.http.post<IList>(`${this.API_URL}`, list).pipe(
         tap(created => {
           const current = this.lists();
           this.lists.set([...current, created]);
@@ -55,11 +60,13 @@ export class ListService {
   }
 
   addParticipantToList(listId: number, name: string) {
-    return this.http.post<ListModel>(`${this.API_URL}/${listId}/addParticipant`, name).pipe(
+    return this.http.post<IList>(`${this.API_URL}/${listId}/addParticipant`, name).pipe(
         tap(
           created => {
             const current = this.lists();
             this.lists.set([...current, created]);
           }));
   }
+
+
 }

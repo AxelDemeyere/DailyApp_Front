@@ -1,0 +1,26 @@
+<div class="input-container">
+  @if (label) {
+  <label  [for]="label">{{ label }}</label>
+  }
+
+  <input
+    [id]="label"
+    [type]="type"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [(ngModel)]="value"
+    (input)="onChange(value)"
+    (blur)="onTouched()"
+    class="custom-input"
+  />
+  @if (controlDir?.invalid && controlDir?.touched) {
+    <small class="error-text">
+      @if (controlDir?.hasError('required')) {
+        Ce champ est obligatoire.
+      }
+      @if (controlDir?.hasError('email')) {
+        Format d'email invalide.
+      }
+    </small>
+  }
+</div>

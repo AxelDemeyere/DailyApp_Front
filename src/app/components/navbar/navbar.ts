@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import {MatIcon} from '@angular/material/icon';
-import {MenuItem} from '../../core/models/menu-item.model';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {IMenuItem} from '../../core/models/IMenuItem';
+import {RouterLink, RouterLinkActive} from '@angular/router';
 import {MatListItem, MatNavList} from '@angular/material/list';
 import {NgStyle} from '@angular/common';
 
@@ -20,7 +20,7 @@ import {NgStyle} from '@angular/common';
 })
 export class Navbar {
 
-  items : MenuItem[] = [
+  items : IMenuItem[] = [
     {name: 'Accueil', path: '/home', icon: 'home', color: 'rgba(76,175,80,0.3)'},
     {name: 'Listes', path: '/lists', icon: 'list', color: 'rgba(33,150,243,0.3)' },
     {name: 'Daily', path: '/daily', icon: 'calendar_today', color: 'rgba(255,152,0,0.3)' },

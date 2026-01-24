@@ -1,4 +1,4 @@
-export type MenuItem = {
+export type IMenuItem = {
   name: string;
   icon: string;
   path?: string;

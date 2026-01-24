@@ -3,11 +3,11 @@ import {
   DashboardActionCard,
   DashboardActionCardItem
 } from '../../components/dashboard-action-card/dashboard-action-card';
-import {ListModel} from '../../core/models/list.model';
+import {IList} from '../../core/models/IList';
 import {ListService} from '../../core/services/list.service';
-import {ParticipantModel} from '../../core/models/participant.model';
+import {IParticipant} from '../../core/models/IParticipant';
 import {ParticipantService} from '../../core/services/participant.service';
-import {DailyMeetingModel} from '../../core/models/dailyMeeting.model';
+import {IDailyMeeting} from '../../core/models/IDailyMeeting';
 import {DailyMeetingService} from '../../core/services/dailyMeeting.service';
 
 @Component({
@@ -19,9 +19,9 @@ import {DailyMeetingService} from '../../core/services/dailyMeeting.service';
   styleUrl: './home.css',
 })
 export class Home implements OnInit{
-  lists!: WritableSignal<ListModel[]>;
-  participants!: WritableSignal<ParticipantModel[]>;
-  dailyMeetings!: WritableSignal<DailyMeetingModel[]>;
+  lists!: WritableSignal<IList[]>;
+  participants!: WritableSignal<IParticipant[]>;
+  dailyMeetings!: WritableSignal<IDailyMeeting[]>;
 
   private listService: ListService = inject(ListService);
   private participantService: ParticipantService = inject(ParticipantService);
@@ -32,7 +32,7 @@ export class Home implements OnInit{
     this.participants = this.participantService.participants;
     this.dailyMeetings = this.dailyMeetingService.dailyMeetings;
   }
-  
+
   get dailyMeeting(): DashboardActionCardItem {
     return {
       amount: this.dailyMeetings().filter(meeting => meeting.completed).length,

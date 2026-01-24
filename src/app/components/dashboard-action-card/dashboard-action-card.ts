@@ -8,7 +8,6 @@ export type DashboardActionCardItem = {
   description: string;
   icon: string;
   action: () => void;
-
 };
 
 @Component({

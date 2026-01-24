@@ -1,13 +1,14 @@
-import {Component, WritableSignal} from '@angular/core';
+import {Component} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {ListService} from '../../../core/services/list.service';
-import {ListModel} from '../../../core/models/list.model';
+import {InputText} from '../../UI/input-text/input-text';
 
 @Component({
   selector: 'app-list-form',
   imports: [
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    InputText,
   ],
   templateUrl: './list-form.html',
   styleUrl: './list-form.css',

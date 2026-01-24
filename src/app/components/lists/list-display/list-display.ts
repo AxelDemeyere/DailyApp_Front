@@ -1,5 +1,5 @@
 import {Component, OnInit, WritableSignal} from '@angular/core';
-import {ListModel} from '../../../core/models/list.model';
+import {IList} from '../../../core/models/IList';
 import {ListService} from '../../../core/services/list.service';
 import {MatIcon} from '@angular/material/icon';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -14,7 +14,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
   styleUrl: './list-display.css',
 })
 export class ListDisplay implements OnInit {
-  lists: WritableSignal<ListModel[]>;
+  lists: WritableSignal<IList[]>;
   selectedListId: number = 0; // Propriété pour stocker l'ID de la liste sélectionnée
 
   participantForm: FormGroup;
